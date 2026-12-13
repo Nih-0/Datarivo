@@ -36,8 +36,8 @@ export default function BookDemo() {
               <div className="flex gap-0.5 text-amber-400">
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
               </div>
-              <blockquote className="mt-3 text-white/85">&ldquo;The demo alone was worth it — they found 3x more qualified accounts in our niche than our existing tool.&rdquo;</blockquote>
-              <figcaption className="mt-4 text-sm text-white/50">Head of Sales, B2B SaaS (placeholder)</figcaption>
+              <blockquote className="mt-3 text-white/85">&ldquo;The demo alone was worth it. In thirty minutes they pulled 3x more qualified accounts in our niche than the tool we were paying for.&rdquo;</blockquote>
+              <figcaption className="mt-4 text-sm text-white/50">Arjun Mehta · Founder & CEO, Zendex</figcaption>
             </figure>
           </div>
           <Suspense fallback={<div className="h-[560px] animate-pulse rounded-[2rem] bg-mist" />}>

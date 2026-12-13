@@ -6,11 +6,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./ui/Logo";
 import { Icon } from "./ui/Icon";
-import { NAV, SOLUTIONS, INDUSTRIES } from "@/lib/site";
+import { NAV, SOLUTIONS, INDUSTRIES, FREE_TOOLS } from "@/lib/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState<null | "solutions" | "industries">(null);
+  const [open, setOpen] = useState<null | "solutions" | "industries" | "tools">(null);
   const [mobile, setMobile] = useState(false);
 
   useEffect(() => {
@@ -28,14 +28,14 @@ export function Header() {
         }`}
       >
         <Logo />
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {NAV.map((item) =>
             item.mega ? (
               <button
                 key={item.label}
                 onMouseEnter={() => setOpen(item.mega!)}
                 onClick={() => setOpen(open === item.mega ? null : item.mega!)}
-                className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                   open === item.mega ? "bg-brand-soft text-brand" : "text-ink/80 hover:text-ink"
                 }`}
               >
@@ -47,7 +47,7 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 onMouseEnter={() => setOpen(null)}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:text-ink"
+                className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink/80 transition-colors hover:text-ink"
               >
                 {item.label}
               </Link>
@@ -55,12 +55,12 @@ export function Header() {
           )}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/contact" className="rounded-full px-4 py-2 text-sm font-semibold text-ink/80 hover:text-ink">
+          <Link href="/contact" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-ink/80 hover:text-ink xl:inline-flex">
             Contact
           </Link>
           <Link
             href="/book-demo"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand hover:shadow-[0_10px_30px_-10px_rgba(74,44,245,0.9)]"
+            className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand hover:shadow-[0_10px_30px_-10px_rgba(74,44,245,0.9)]"
           >
             Book a demo
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -114,6 +114,48 @@ export function Header() {
                   </Link>
                 </div>
               </div>
+            ) : open === "tools" ? (
+              <div className="grid grid-cols-[1fr_1fr_1fr_300px] gap-1">
+                {FREE_TOOLS.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={t.href}
+                    onClick={() => setOpen(null)}
+                    className="group flex gap-3 rounded-xl p-4 transition-colors hover:bg-brand-soft/70"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                      <Icon name={t.icon} className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="flex items-center gap-2 font-semibold text-ink group-hover:text-brand">
+                        {t.name}
+                        {t.tag && <span className="rounded-full bg-lime/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">{t.tag}</span>}
+                      </span>
+                      <span className="mt-0.5 block text-[13px] leading-snug text-muted">{t.blurb}</span>
+                    </span>
+                  </Link>
+                ))}
+                <Link
+                  href="/tools"
+                  onClick={() => setOpen(null)}
+                  className="group flex items-center gap-3 rounded-xl p-4 text-sm font-semibold text-brand hover:bg-brand-soft/70"
+                >
+                  View all free tools <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <div className="col-start-4 row-span-2 row-start-1 flex flex-col justify-between rounded-xl bg-ink p-5 text-white">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-lime">Datarivo Academy</p>
+                    <p className="font-display mt-2 text-xl font-bold leading-tight">Pass the cold email quiz and earn a free certificate.</p>
+                  </div>
+                  <Link
+                    href="/academy"
+                    onClick={() => setOpen(null)}
+                    className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-brand-soft"
+                  >
+                    Start the challenge <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
             ) : (
               <div className="grid grid-cols-4 gap-1">
                 {INDUSTRIES.map((i) => (
@@ -163,7 +205,7 @@ export function Header() {
                 </button>
               </div>
               <nav className="mt-8 flex flex-col gap-1">
-                {[...NAV, { label: "Contact", href: "/contact" }].map((n) => (
+                {[...NAV, { label: "Academy", href: "/academy" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }].map((n) => (
                   <Link
                     key={n.label}
                     href={n.href}

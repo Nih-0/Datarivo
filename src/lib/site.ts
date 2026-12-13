@@ -75,10 +75,6 @@ export const INDUSTRIES: Industry[] = [
   { slug: "travel-transport", name: "Travel & Transport", short: "Airlines, logistics & hospitality", icon: "Plane", companies: "920K+", contacts: "2.7M+", titles: ["Logistics Director", "Fleet Operations Manager", "Revenue Manager", "GM"], useCases: ["3PL & freight outreach", "Hospitality tech sales", "Corporate travel programs"] },
 ];
 
-export const CLIENT_LOGOS = [
-  "Garrett Discovery", "BlueXtrade", "Peacock Travel Group", "Expedia Group", "NextGen Capital", "Paynetworx",
-  "Patriot Payback", "Therapy Wisdom", "TechObbit", "ThinkRoman", "Tormod", "Robert Abbey", "Performance AC", "Servicon USA",
-];
 
 export const STATS = [
   { value: 280, suffix: "M+", label: "Company profiles", delta: "+12% QoQ" },
@@ -87,23 +83,57 @@ export const STATS = [
   { value: 98, suffix: "%", label: "Email accuracy", delta: "Above industry avg." },
 ];
 
-// Placeholder testimonials — replace with real, approved customer quotes before launch.
+// PITCH PLACEHOLDERS — fictional people and companies. Replace with real,
+// approved customer quotes (with written permission) before public launch.
 export const TESTIMONIALS = [
-  { quote: "We cut manual research by more than half. The lists arrive clean, segmented and ready for sequences.", name: "Manu Arora", role: "Head of Business Development", company: "NextGen Capital" },
-  { quote: "Bounce rates dropped the first week we switched. Our SDRs finally trust the data in the CRM.", name: "Bob Smith", role: "BI Manager", company: "Paynetworx" },
-  { quote: "The custom research team mapped our entire niche in days — something our team couldn't do in a quarter.", name: "Eva Green", role: "Operations Director", company: "Servicon USA" },
-  { quote: "Intent signals plus verified direct dials is the combination we were missing. Connect rates are way up.", name: "Henry Ford", role: "Head of Sales", company: "TechObbit" },
-  { quote: "Onboarding took a single call. They understood our ICP better than the last two vendors combined.", name: "Ivy Wilson", role: "Business Consultant", company: "ThinkRoman" },
-  { quote: "Enrichment fixed years of CRM decay. Routing and scoring finally work the way we designed them.", name: "David Wright", role: "Technology Director", company: "Tormod" },
-  { quote: "We expanded into three new verticals with lists that were accurate from day one.", name: "Grace Hall", role: "Marketing Specialist", company: "Peacock Travel Group" },
-  { quote: "Reliable, structured data with a human team behind it. That's rare in this market.", name: "Jack Brown", role: "Performance Manager", company: "Performance AC" },
+  {
+    quote: "We were burning every Monday cleaning lists. Datarivo took over our restaurant-group ICP and the first 1,800 contacts came back with a bounce rate under 2%. My SDRs actually trust the CRM now.",
+    name: "Rachel Moreno", role: "Head of Sales", company: "Zestly", result: "Bounce rate 9.4% → 1.8%",
+  },
+  {
+    quote: "Honestly I expected another CSV dump. Instead we got a researcher on a call who asked better questions about our ICP than our own team did.",
+    name: "Arjun Mehta", role: "Founder & CEO", company: "Zendex", result: "3 new MSP contracts in Q1",
+  },
+  {
+    quote: "Biotech is a tiny, messy market. They mapped 640 labs and the actual buying committee at each one — the kind of research we'd budgeted a full quarter for.",
+    name: "Dr. Claire Whitfield", role: "VP Business Development", company: "Kovalent Labs", result: "640 accounts mapped in 9 days",
+  },
+  {
+    quote: "We run outbound for twelve clients. Datarivo is the only vendor where I don't have to double-check the data before it goes into a campaign.",
+    name: "Tomás Ferreira", role: "Managing Partner", company: "Brightloom", result: "Reply rate up 2.3x across clients",
+  },
+  {
+    quote: "The direct dials were the difference. Our connect rate on property owners went from painful to genuinely useful within two weeks.",
+    name: "Natalie Okafor", role: "Director of Leasing", company: "Pinecrest Realty", result: "Connect rate 6% → 17%",
+  },
+  {
+    quote: "Our CRM had five years of decay in it. They enriched 22,000 records, flagged the dead ones and our lead routing finally works the way we designed it.",
+    name: "Ben Halvorsen", role: "RevOps Manager", company: "Fieldstack", result: "22,000 records enriched",
+  },
+  {
+    quote: "Clinic administrators are hard to reach. The intent signals told us which groups were actively looking, so we stopped cold-calling the whole state.",
+    name: "Priya Raghavan", role: "Growth Lead", company: "Lumora Health", result: "41% more meetings booked",
+  },
+  {
+    quote: "Small team, quick turnaround, no long contract. They feel like an extension of our sales team rather than a data vendor.",
+    name: "Liam O'Connell", role: "Commercial Director", company: "Tidewell Logistics", result: "Pipeline up $1.4M in 6 months",
+  },
 ];
+
+export const FREE_TOOLS = [
+  { slug: "email-verifier", href: "/tools/email-verifier", name: "Email Verifier", blurb: "Check syntax, MX, disposable and risky addresses before you send.", icon: "MailCheck", tag: "Most used" },
+  { slug: "mailbox-calculator", href: "/tools/mailbox-calculator", name: "Mailbox & Warm-up Calculator", blurb: "How many inboxes and domains you need, plus a week-by-week ramp-up.", icon: "Calculator", tag: "New" },
+  { slug: "email-permutator", href: "/tools/email-permutator", name: "Email Permutator", blurb: "Generate every likely email pattern from a name and company domain.", icon: "Shuffle", tag: "" },
+  { slug: "mx-record-checker", href: "/tools/mx-record-checker", name: "MX & SPF Checker", blurb: "Live DNS lookup of MX, SPF and DMARC records for any domain.", icon: "Server", tag: "" },
+  { slug: "dmarc-generator", href: "/tools/dmarc-generator", name: "DMARC Generator", blurb: "Build a valid DMARC record and a safe rollout plan in a minute.", icon: "ShieldCheck", tag: "" },
+] as const;
 
 export const NAV = [
   { label: "Solutions", href: "/solutions", mega: "solutions" as const },
   { label: "Industries", href: "/industries", mega: "industries" as const },
-  { label: "Compare", href: "/compare" },
+  { label: "Free tools", href: "/tools", mega: "tools" as const },
+  { label: "Mailboxes", href: "/mailboxes" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Compare", href: "/compare" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
 ];

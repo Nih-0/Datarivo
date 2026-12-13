@@ -11,7 +11,9 @@ import {
   ArrowUpRight, Check, ShieldCheck, RefreshCw, Users, Search, SlidersHorizontal, Sparkles, Send,
   BadgeCheck, FileSpreadsheet, Code2, X as XIcon, Minus,
 } from "lucide-react";
-import { CLIENT_LOGOS, STATS, SOLUTIONS, INDUSTRIES, TESTIMONIALS } from "@/lib/site";
+import { STATS, SOLUTIONS, INDUSTRIES, TESTIMONIALS } from "@/lib/site";
+import { BRANDS, brand } from "@/lib/brands";
+import { BrandLogo } from "../ui/BrandLogo";
 import { Icon } from "../ui/Icon";
 import { Button, Eyebrow } from "../ui/Button";
 import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
@@ -20,20 +22,18 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* ------------------------------------------------------------------ */
 export function LogoMarquee() {
-  const row = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
+  const row = [...BRANDS, ...BRANDS];
   return (
     <section className="border-y border-line bg-white py-10">
       <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-        Trusted by revenue teams across the globe
+        Trusted by growing B2B teams across 14 industries
       </p>
       <div className="mask-fade-x mt-7 overflow-hidden">
-        <div className="flex w-max animate-marquee gap-14 [--marquee-duration:45s] hover:[animation-play-state:paused]">
-          {row.map((l, i) => (
-            <span
-              key={i}
-              className="font-display whitespace-nowrap text-xl font-bold text-ink/30 transition-colors hover:text-brand"
-            >
-              {l}
+        <div className="flex w-max animate-marquee items-center gap-14 [--marquee-duration:50s] hover:[animation-play-state:paused]">
+          {row.map((b, i) => (
+            <span key={i} className="group/logo relative text-ink/40 transition-colors duration-300 hover:text-ink" title={b.industry}>
+              <BrandLogo b={b} mono size={24} className="transition-opacity group-hover/logo:opacity-0" />
+              <BrandLogo b={b} size={24} className="absolute inset-0 opacity-0 transition-opacity group-hover/logo:opacity-100" />
             </span>
           ))}
         </div>
@@ -598,17 +598,28 @@ export function Testimonials() {
   const a = TESTIMONIALS.slice(0, 4);
   const b = TESTIMONIALS.slice(4);
   const Card = ({ t }: { t: (typeof TESTIMONIALS)[number] }) => (
-    <figure className="w-[22rem] shrink-0 rounded-3xl bg-white p-7 ring-1 ring-line">
-      <div className="text-gradient font-display text-5xl font-extrabold leading-none">&ldquo;</div>
-      <blockquote className="mt-2 text-[15px] leading-relaxed text-ink/80">{t.quote}</blockquote>
-      <figcaption className="mt-6 flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand to-cyan text-sm font-bold text-white">
-          {t.name.split(" ").map((x) => x[0]).join("")}
+    <figure className="flex w-[24rem] shrink-0 flex-col rounded-3xl bg-white p-7 ring-1 ring-line">
+      <div className="flex items-center justify-between">
+        <BrandLogo b={brand(t.company)} size={22} className="text-ink" />
+        <span className="flex gap-0.5 text-amber-400">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg key={i} viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-current"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" /></svg>
+          ))}
+        </span>
+      </div>
+      <blockquote className="mt-5 text-[15px] leading-relaxed text-ink/80">&ldquo;{t.quote}&rdquo;</blockquote>
+      <p className="mt-5 w-fit rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">{t.result}</p>
+      <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-5">
+        <span
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
+          style={{ background: brand(t.company).color }}
+        >
+          {t.name.replace(/^Dr\.\s*/, "").split(" ").map((x) => x[0]).join("").slice(0, 2)}
         </span>
         <span>
           <span className="block text-sm font-semibold text-ink">{t.name}</span>
           <span className="block text-xs text-muted">
-            {t.role}, {t.company}
+            {t.role} · {t.company}
           </span>
         </span>
       </figcaption>

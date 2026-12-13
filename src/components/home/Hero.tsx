@@ -243,11 +243,11 @@ export function Hero() {
           </div>
           <div className="hero-trust mt-10 flex flex-wrap items-center gap-5">
             <div className="flex -space-x-2.5">
-              {["MA", "BS", "EG", "HF", "IW"].map((x, i) => (
+              {[["RM", "#16a34a"], ["AM", "#2563eb"], ["CW", "#7c3aed"], ["TF", "#ea580c"], ["NO", "#0f766e"]].map(([x, c]) => (
                 <span
                   key={x}
                   className="grid h-9 w-9 place-items-center rounded-full text-[11px] font-bold text-white ring-2 ring-white"
-                  style={{ background: `hsl(${250 + i * 18} 80% ${55 + i * 3}%)` }}
+                  style={{ background: c }}
                 >
                   {x}
                 </span>

@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { Logo } from "./ui/Logo";
-import { SOLUTIONS, INDUSTRIES, SITE } from "@/lib/site";
+import { SOLUTIONS, INDUSTRIES, SITE, FREE_TOOLS } from "@/lib/site";
 import { NewsletterForm } from "./NewsletterForm";
 
 const cols = [
   { title: "Solutions", links: SOLUTIONS.map((s) => ({ label: s.name, href: `/solutions/${s.slug}` })) },
-  { title: "Industries", links: INDUSTRIES.slice(0, 7).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })).concat([{ label: "All industries →", href: "/industries" }]) },
+  { title: "Industries", links: INDUSTRIES.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })).concat([{ label: "All industries →", href: "/industries" }]) },
+  {
+    title: "Free tools",
+    links: [
+      ...FREE_TOOLS.map((t) => ({ label: t.name, href: t.href })),
+      { label: "Datarivo Academy", href: "/academy" },
+      { label: "Buy mailboxes", href: "/mailboxes" },
+    ],
+  },
   {
     title: "Compare",
     links: [
@@ -65,7 +73,7 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
             {cols.map((c) => (
               <div key={c.title}>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">{c.title}</p>
