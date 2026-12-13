@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Fewer static-generation workers keeps memory low when prerendering ~970 pages.
+  experimental: { cpus: 2 },
   partialPrefetching: true,
   turbopack: {
     rules: {
