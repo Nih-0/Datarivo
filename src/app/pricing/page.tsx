@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { PricingTable } from "@/components/PricingTable";
 import { Faq } from "@/components/compare/CompareParts";
-import { CompareTeaser, FinalCta } from "@/components/home/Sections";
+import { CompareTeaser, FinalCta } from "@/components/home/Sections";   
 
 export const metadata: Metadata = {
   title: "Pricing — Flexible Monthly Plans for B2B Data",
